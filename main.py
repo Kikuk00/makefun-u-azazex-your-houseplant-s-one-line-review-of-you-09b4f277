@@ -16,6 +16,10 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: the bounty requires /output/entry.txt to hold 1-199 chars.
+    # Fail loudly instead of writing an out-of-range file.
+    if not LINE or len(LINE) > 199:
+        raise SystemExit(f"entry line is {len(LINE)} chars; must be 1-199")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
